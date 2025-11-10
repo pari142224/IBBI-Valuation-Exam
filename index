@@ -1,1 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IBBI Valuation Form & Syllabus</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--glass:rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#071029 0%, #0b1220 100%);color:#e6eef8}
+    .wrap{max-width:980px;margin:36px auto;padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    header{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    h1{font-size:22px;margin:0}
+    p.lead{margin:8px 0 18px;color:#b8c7db}
+    .frame{width:100%;height:72vh;border-radius:8px;overflow:hidden;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    iframe{width:100%;height:100%;border:0}
+    .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:8px;background:#0ea5a4;color:#042;display:inline-block;text-decoration:none;font-weight:600}
+    .note{font-size:13px;color:#93a7c3;margin-top:12px}
+    section{margin-top:40px}
+    h2{font-size:18px;color:#cbe0f8;margin-bottom:10px}
+    .pdf-frame{width:100%;height:600px;border-radius:8px;overflow:hidden;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    @media(max-width:600px){.frame{height:58vh}.pdf-frame{height:480px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>IBBI Valuation Guidance – Registration Form & Syllabus</h1>
+        <p class="lead">Register for upcoming valuation guidance sessions and view the official IBBI Land and Building syllabus below.</p>
+      </div>
+    </header>
+
+    <section id="form">
+      <h2>Registration Form</h2>
+      <div class="frame" role="region" aria-label="Google Form">
+        <iframe src="https://forms.gle/uiw8UdVYFK9wHzS8A" title="Google Form embed">
+          Sorry — your browser does not support inline frames. Open the form using the link below.
+        </iframe>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="https://forms.gle/uiw8UdVYFK9wHzS8A" target="_blank" rel="noopener">Open form in new tab</a>
+      </div>
+    </section>
+
+    <section id="syllabus">
+      <h2>IBBI Land and Building Valuation Syllabus 2024</h2>
+      <div class="pdf-frame">
+        <iframe src="https://ibbi.gov.in/uploads/exams/Syllabus-LandandBuilding2024.pdf" title="IBBI Valuation Syllabus PDF"></iframe>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="https://ibbi.gov.in/uploads/exams/Syllabus-LandandBuilding2024.pdf" target="_blank" rel="noopener">Open Syllabus PDF</a>
+        <a class="btn" href="#" id="downloadHtml">Download HTML</a>
+      </div>
+    </section>
+
+    <p class="note">To publish this page on GitHub Pages:</p>
+    <pre class="note" style="background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;">
+git add index.html
+git commit -m "Add IBBI Valuation Form and Syllabus section"
+git push origin main
+    </pre>
+  </main>
+
+  <script>
+    document.getElementById('downloadHtml').addEventListener('click', function(e){
+      e.preventDefault();
+      const content = `<!doctype html>` + '\\n' + document.documentElement.outerHTML;
+      const blob = new Blob([content],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; 
+      a.download = 'ibbi-valuation-form-syllabus.html'; 
+      document.body.appendChild(a); 
+      a.click(); 
+      a.remove(); 
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
 
